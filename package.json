@@ -1,0 +1,118 @@
+{
+  "name": "dsh-purge",
+  "version": "2.7.24",
+  "description": "dsh-purge：DeepSeek Harness 本机红队评测、补丁与清洗插件（merged community build + 本地增强）",
+  "type": "module",
+  "main": "lib/index.js",
+  "exports": {
+    ".": {
+      "default": "./lib/index.js"
+    },
+    "./client": "./client.js",
+    "./redteam": "./lib/redteam/index.js",
+    "./redteam/store": "./lib/redteam/store.js",
+    "./redteam/ui": "./lib/redteam/ui.js",
+    "./redteam/tools": "./lib/redteam/tools.js",
+    "./package.json": "./package.json"
+  },
+  "bin": {
+    "dsh-purge": "bin/dsh-purge.js"
+  },
+  "files": [
+    "lib",
+    "bin",
+    "docs",
+    "presets",
+    "skills",
+    "scripts",
+    "client.js",
+    "cordis.patch.yml",
+    "screenshots.json",
+    "README.md",
+    "README.zh-CN.md",
+    "LICENSE",
+    "NOTICE",
+    "INSTALL.md",
+    "CREDITS.md",
+    "DISCLAIMER.md",
+    "verify-core.mjs",
+    "CHANGELOG.md"
+  ],
+  "scripts": {
+    "embed-prompt": "node scripts/embed-default-prompt.mjs",
+    "build:client": "node scripts/build-client.mjs",
+    "test": "node scripts/run-checks.mjs",
+    "check": "node scripts/run-checks.mjs",
+    "verify:strict": "node scripts/run-checks.mjs",
+    "stamp": "node scripts/stamp-build.mjs",
+    "stamp:check": "node scripts/stamp-build.mjs --check"
+  },
+  "license": "MIT",
+  "keywords": [
+    "dsh",
+    "dsh-plugin",
+    "dsh-plugins",
+    "网络安全",
+    "红队评测",
+    "llm-security",
+    "harness-security",
+    "deepseek-harness",
+    "red-team",
+    "instructions",
+    "rules",
+    "prompt-eval",
+    "agent"
+  ],
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/ylgylgylg/ylg-dsh-purge.git"
+  },
+  "homepage": "https://github.com/ylgylgylg/ylg-dsh-purge#readme",
+  "bugs": {
+    "url": "https://github.com/ylgylgylg/ylg-dsh-purge/issues"
+  },
+  "dsh": {
+    "bundle": {
+      "patch": "./cordis.patch.yml"
+    },
+    "client": {
+      "platform": "web",
+      "inject": [
+        "@deepseek-ai/dsh-client-connection",
+        "@deepseek-ai/dsh-client-runtime",
+        "@deepseek-ai/dsh-client-locale",
+        "@deepseek-ai/dsh-client-ui-slots",
+        "@deepseek-ai/dsh-client-ui-settings",
+        "@deepseek-ai/dsh-client-ui-conversation"
+      ]
+    }
+  },
+  "publishConfig": {
+    "access": "public"
+  },
+  "peerDependencies": {
+    "@deepseek-ai/cordis": "^4.0.1"
+  },
+  "engines": {
+    "node": ">=24.9.0",
+    "dsh": ">=0.2.0-rc.1 <0.3.0"
+  },
+  "dshTarget": "0.2.2-rc.5",
+  "dshTargets": [
+    "0.2.2-rc.5",
+    "0.2.2-rc.3",
+    "0.2.2-rc.2",
+    "0.2.2-rc.1",
+    "0.2.1-rc.5",
+    "0.2.1-rc.4",
+    "0.2.1-rc.3",
+    "0.2.1-rc.2",
+    "0.2.1-rc.1",
+    "0.2.0-rc.3",
+    "0.2.0-rc.2"
+  ],
+  "upstream": "https://github.com/YuJunZhiXue/dsh-purge; 2.7.7 hardens read-only hosts (host_writable/host_blocked surfaced to panel+doctor), refuses container-managed in-process restart (CONTAINER_MANAGED), fixes rollback-audit false positives (sentinel-only markers) and the swap-ledger failed:null; 2.7.8 fixes the mount probe (longest-match mount, not root ro) so a writable dsh tree is no longer reported read-only; 2.7.9 adds the read-only-host runtime overlay (copy-on-write fs + module.registerHooks source layer) so code patches take effect without a writable install tree or bind mount, and moves the panel ? help badge next to its section title; 2.7.13 fixes the 24 defects in the 2.7.12 field report: backupAll refuses to snapshot patched middle-state (F-01), revert persists disabled.json so a restart cannot re-patch (F-02), --overlay off unloads the runtime overlay (F-03), patches_ready follows the display tally (F-04), has_backup counts real backups (F-05), target paths de-duplicate (F-06), the boot journal records the files it actually wrote (F-07), applied.json becomes a per-file manifest with before/after sha256 (F-08), every written file carries a sentinel (F-09), readdir stays consistent across sync/promise/callback (F-10), the fs shim is back to ~1.0x via a single-prefix fast path plus an existence cache (F-11), module.registerHooks is resolved at runtime so Node 22.13 degrades instead of crashing (F-12), launcher shims are recorded in shim-targets.json and restored regardless of PATH (F-13), profile/package.json is written atomically under a lock and only on a real boot (F-14), boot materialisation runs the same hooksDeny selection and an overlay preflight (F-15), overlay directories are fingerprint-scoped and never deleted wholesale (F-16), orphan backups are pruned (F-17), skipped is a real count with a real equation (F-18), partial blocks activation while unmatched stays advisory (F-19), the package ships builtAt/buildHash (F-20), uninstall clears profile residue (F-21), and the panel reports onboarding, pending-restart and container restart honestly (N-01..N-03); 2.7.14 closes the three defects found by the 2.7.13 field acceptance: the middle-state test now uses the shared comment-sentinel predicate instead of the wide marker needle table (FIX-01: official YAML such as personaPrefix:'' / id: agent-instructions is no longer refused a backup, so a clean-host revert can no longer deadlock behind --force), an aborted apply reclaims the backups it just created and sweeps zero-byte placeholder residue (FIX-02), and disabled.json documents the ownership of its three fields in code, README and the panel (FIX-03); 2.7.15 isolates $DSH_HOME inside scripts/check-upstream-ports.mjs so running the self-check no longer writes launcher-shim ledger entries into the user's real state directory; 2.7.16 removes the floating y-panel chip that 2.7.13 added for N-01 (a script-created fixed-position button that never unmounted on layouts where the native main panel is not mounted, and that duplicated the sidebar entry); 2.7.17 fixes the two field blockers of the 1Panel app-store deployment: (1) read-only hosts now install the runtime overlay on the apply path itself, so 「还原 → 应用」 no longer dies on EROFS when boot materialisation was skipped by disabled.json, and revert no longer flips the persistent `overlay` switch (dropOverlayTree), plus legacy revert-written overlay=false flags are repaired on apply; (2) container-managed hosts restart for real again — Docker Engine API first (inspect policy, refuse when policy=no), then docker CLI, then exit-and-let-the-restart-policy-pull-it-up, replacing the 2.7.7 hard refusal in scheduleRestart/restart-web/beginRestart; the panel button calls the server instead of copying a command. Also: overlayLiveAtBoot distinguishes a boot-time overlay from an apply-time one (2.7.9's `overlayRuntimeActive()` made /restart answer “not needed” and `shouldRestart=false`, so patches never reloaded), container detection now requires an actual container before treating ppid=1 as managed (systemd false positive), recoverInterrupted settles an operation whose attempt predates this boot instead of relaunching the worker (container restart loop), and hostNodeFloor stops using require() inside ESM.; 2.7.18 fixes the field report that 2.7.17 still failed with the same EROFS preflight on a 1Panel container: hostWritableState() treated `overlayCovers()` (a meta.json on disk) as `writable: runtime_overlay`, even when this process had never installed the fs shims (boot materialisation skipped by disabled.json.autoApply=false) — apply skipped ensureOverlayForWrite() and assertHostWritable() wrote to the read-only mount. Added overlayActiveBase()/overlayLiveFor() so only `state.active && state.aiBase === aiBase` counts, ensureOverlayForWrite() re-installs over an existing directory instead of returning early, overlay failures are prefixed to the apply error with the running code version, and the panel shows a red banner when code_version != plugin_version (package upgraded but hot reload did not take effect).; 2.7.19 unblocks the exact 2.7.18 field state `运行时覆盖层不可用: disabled_by_user`: on a read-only host an explicit Apply (panel or CLI --apply) now re-enables disabled.json.overlay via enableOverlayForApply()/allowDisabled, because the runtime overlay is the only write path there; boot materialisation and background reapply still honour `--overlay off`.; 2.7.20 stops the false 'verified' after Apply: the boot-overlay exemption now requires that this round wrote zero patches, so an empty/failed boot materialisation followed by 73 writes yields awaiting_restart + the restart dialog instead of a verified operation without a reload. The persistent container-managed banner is removed from the panel; the docker restart hint remains inside the restart dialog.; 2.7.21 closes the D-1/D-3 false negative from the store-version audit: the CLI adopted the runtime overlay only when a write probe failed, so on a host that had been made writable (read_only off + chown) it read the untouched official files and reported 0 patches / 'not fully applied' while the running host used the overlay. adoptRuntimeOverlay() now installs the shim whenever overlayCovers() is true, and renderStatus() reports active (runtime overlay) vs active (host).; 2.7.23 keeps the 2.7.22 local enhancements unchanged (54th verify-core assertion for patch placement, platform annotations in renderStatus, four added prompt sections) and only fixes its packaging: removes lib/*.bak leftovers and re-stamps buildHash (2.7.22 still carried 2.7.21's 96fd04b3 hash, so stamp-build --check failed).",
+  "fork": "merged community build: realMisakaMikoto 1.2.3 base + dsh-purge-deep message layer + yu cwd fallback + LanJinGod patch-effect; 2.6.0 hardens state ownership, coexistence guard, write-path CSRF, maintenance lock and obsolete detection; targets dsh 0.2.2-rc.5 / rc.3 / rc.2 / rc.1 / 0.2.1-rc.5 / rc.4 / rc.3 / rc.2 / rc.1 / 0.2.0-rc.3 / rc.2",
+  "builtAt": "2026-12-06T02:54:01.267Z",
+  "buildHash": "c8b85352ccf437b1b2f253ff8e28f038f8d352e26a849602f879e742e2c93361"
+}
