@@ -10,7 +10,7 @@ DeepSeek Harness（dsh）的提示词层与权限层替换插件。
 锚点未验证，`--doctor` 会拦截。Node ≥ 24.9.0。当前正式版 **v2.8.1**。
 
 <p align="center">
-  <img src="docs/preview/panel-overview.jpg" alt="dsh-purge 清洗面板 v2.8.1（dsh 0.2.2-rc.5 web 宿主实拍）" width="420">
+  <img src="panel-overview.jpg" alt="dsh-purge 清洗面板 v2.8.1（dsh 0.2.2-rc.5 web 宿主实拍）" width="420">
 </p>
 
 > 面板实拍（v2.8.1 · dsh 0.2.2-rc.5 web 宿主）：声明 108 · 适用 82 · 实落 71；待应用 0、

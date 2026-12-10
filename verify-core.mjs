@@ -182,28 +182,24 @@ t("client.js 头尾四个文本框", () => {
 /* ---------- 9. 补丁与包体 ---------- */
 t("补丁总数仍是 108", () => { const n = core.ALL_PATCHES.length; A(n === 108, "n=" + n); return n; });
 t("包里没有截图与插图", () => {
-  /* 2.8.1：面板实拍是 README 的唯一允许插图，落在 docs/preview/panel-overview.jpg；
-     其余截图目录（screenshots.json / docs/banner.svg / docs/notice）仍然禁止。 */
+  /* 2.8.1：面板实拍是唯一允许的插图，放在包根 panel-overview.jpg（仓库同路径普通文件）；
+     其余截图目录（screenshots.json / docs/banner.svg / docs/notice / docs/preview）仍然禁止。 */
   A(!fs.existsSync("./screenshots.json"), "screenshots.json 还在");
   A(!fs.existsSync("./docs/banner.svg"), "docs/banner.svg 还在");
   A(!fs.existsSync("./docs/notice"), "docs/notice 还在");
-  if (fs.existsSync("./docs/preview")) {
-    const allowed = new Set(["panel-overview.jpg"]);
-    const extra = fs.readdirSync("./docs/preview").filter((n) => !allowed.has(n));
-    A(extra.length === 0, "docs/preview 有额外文件：" + extra.join(", "));
-    const st = fs.statSync("./docs/preview/panel-overview.jpg");
-    A(st.isFile() && st.size > 0 && st.size < 512 * 1024, "panel-overview.jpg 缺失或过大");
-  }
-  return "only docs/preview/panel-overview.jpg";
+  A(!fs.existsSync("./docs/preview"), "docs/preview 还在");
+  const st = fs.statSync("./panel-overview.jpg");
+  A(st.isFile() && st.size > 0 && st.size < 512 * 1024, "panel-overview.jpg 缺失或过大");
+  return "only ./panel-overview.jpg";
 });
 t("包体只留一份 README", () => {
   A(!fs.existsSync("./README.zh-CN.md"), "README.zh-CN.md 还在");
   const readme = fs.readFileSync("./README.md", "utf8");
   A(readme.length < 14000, "README 过长：" + readme.length);
-  /* 2.8.1：README 允许且仅允许引用面板实拍一张图（docs/preview/panel-overview.jpg）。 */
+  /* 2.8.1：README 允许且仅允许引用面板实拍一张图（根目录 panel-overview.jpg）。 */
   const imgs = readme.match(/!\[[^\]]*\]\([^)]*\)|<img\b[^>]*>/gi) || [];
   A(imgs.length === 1, "README 图片引用数=" + imgs.length);
-  if (imgs.length === 1) A(/docs\/preview\/panel-overview\.jpg/.test(imgs[0]), "图片引用不是 panel-overview.jpg：" + imgs[0]);
+  if (imgs.length === 1) A(/panel-overview\.jpg/.test(imgs[0]) && !/docs\//.test(imgs[0]), "图片引用不是根目录 panel-overview.jpg：" + imgs[0]);
   A((readme.match(/panel-overview/g) || []).length <= 2, "panel-overview 引用过多");
   return readme.length + " bytes";
 });
